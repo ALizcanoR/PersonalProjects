@@ -1,0 +1,1190 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Protocol xmlns="http://www.skyline.be/protocol">
+	<Name>Telefonia por Cable S.A de C.V Kafka serials count</Name>
+	<Description>Kafka serials count from the files resulting of the Kafka consumer process</Description>
+	<Version>1.0.0.1</Version>
+	<IntegrationID>DMS-DRV-9999</IntegrationID>
+	<Provider>Skyline Communications</Provider>
+	<Vendor>Telefonia por Cable S.A de C.V</Vendor>
+	<VendorOID>1.3.6.1.4.1.8813.2.655</VendorOID>
+	<DeviceOID>13</DeviceOID>
+	<SNMP includepages="true">auto</SNMP>
+	<ElementType>Application Server</ElementType>
+	<Type relativeTimers="true" options=";unicode">virtual</Type>
+	<Display defaultPage="General" pageOrder="General;Configuration" wideColumnPages=""/>
+
+	<Compliancies>
+		<CassandraReady>true</CassandraReady>
+		<MinimumRequiredVersion>10.4.0.0 - 14003</MinimumRequiredVersion>
+	</Compliancies>
+
+	<Params>
+		<Param id="2" trending="false" save="false">
+			<Name>afterStartup</Name>
+			<Description>After Startup</Description>
+			<Information>
+				<Subtext>Internal trigger parameter used to execute startup initialization logic.</Subtext>
+			</Information>
+			<Type>dummy</Type>
+			<Display>
+				<RTDisplay>false</RTDisplay>
+			</Display>
+			<Alarm>
+				<Monitored>false</Monitored>
+			</Alarm>
+		</Param>
+		<Param id="3" trending="false" save="false">
+			<Name>cycleTrigger</Name>
+			<Description>Cycle Trigger</Description>
+			<Information>
+				<Subtext>Internal trigger parameter used by the recurring timer to execute one processing cycle.</Subtext>
+			</Information>
+			<Type>dummy</Type>
+			<Display>
+				<RTDisplay>false</RTDisplay>
+			</Display>
+			<Alarm>
+				<Monitored>false</Monitored>
+			</Alarm>
+		</Param>
+		<Param id="4" trending="false" save="false">
+			<Name>manualRunTrigger</Name>
+			<Description>Manual Run Trigger</Description>
+			<Information>
+				<Subtext>Internal trigger parameter used to execute one manual run-now processing cycle.</Subtext>
+			</Information>
+			<Type>dummy</Type>
+			<Display>
+				<RTDisplay>false</RTDisplay>
+			</Display>
+			<Alarm>
+				<Monitored>false</Monitored>
+			</Alarm>
+		</Param>
+		<Param id="100" trending="false" save="true">
+			<Name>inputFolderPath</Name>
+			<Description>Input Folder Path</Description>
+			<Information>
+				<Subtext>Folder path used to discover recent .gz files for processing.</Subtext>
+			</Information>
+			<Type>read</Type>
+			<Interprete>
+				<RawType>other</RawType>
+				<Type>string</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Configuration</Page>
+						<Row>0</Row>
+						<Column>0</Column>
+					</Position>
+				</Positions>
+			</Display>
+			<Alarm>
+				<Monitored>false</Monitored>
+			</Alarm>
+			<Measurement>
+				<Type>string</Type>
+			</Measurement>
+		</Param>
+		<Param id="101" setter="true" trending="false">
+			<Name>inputFolderPath</Name>
+			<Description>Input Folder Path</Description>
+			<Information>
+				<Subtext>Folder path used to discover recent .gz files for processing.</Subtext>
+			</Information>
+			<Type>write</Type>
+			<Interprete>
+				<RawType>other</RawType>
+				<Type>string</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Configuration</Page>
+						<Row>0</Row>
+						<Column>0</Column>
+					</Position>
+				</Positions>
+			</Display>
+			<Measurement>
+				<Type>string</Type>
+			</Measurement>
+		</Param>
+		<Param id="102" trending="false" save="true">
+			<Name>outputFolderPath</Name>
+			<Description>Output Folder Path</Description>
+			<Information>
+				<Subtext>Folder path used to store state and cycle log output files.</Subtext>
+			</Information>
+			<Type>read</Type>
+			<Interprete>
+				<RawType>other</RawType>
+				<Type>string</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Configuration</Page>
+						<Column>1</Column>
+						<Row>0</Row>
+					</Position>
+				</Positions>
+			</Display>
+			<Alarm>
+				<Monitored>false</Monitored>
+			</Alarm>
+			<Measurement>
+				<Type>string</Type>
+			</Measurement>
+		</Param>
+		<Param id="103" setter="true" trending="false">
+			<Name>outputFolderPath</Name>
+			<Description>Output Folder Path</Description>
+			<Information>
+				<Subtext>Folder path used to store state and cycle log output files.</Subtext>
+			</Information>
+			<Type>write</Type>
+			<Interprete>
+				<RawType>other</RawType>
+				<Type>string</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Configuration</Page>
+						<Column>1</Column>
+						<Row>0</Row>
+					</Position>
+				</Positions>
+			</Display>
+			<Measurement>
+				<Type>string</Type>
+			</Measurement>
+		</Param>
+		<Param id="104" trending="false" save="true">
+			<Name>scanIntervalMinutes</Name>
+			<Description>Scan Interval Minutes</Description>
+			<Information>
+				<Subtext>Number of minutes used to determine the file discovery lookback window.</Subtext>
+			</Information>
+			<Type>read</Type>
+			<Interprete>
+				<RawType>numeric text</RawType>
+				<Type>double</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Units>min</Units>
+				<Range>
+					<Low>1</Low>
+					<High>1440</High>
+				</Range>
+				<Positions>
+					<Position>
+						<Page>Configuration</Page>
+						<Column>0</Column>
+						<Row>1</Row>
+					</Position>
+				</Positions>
+			</Display>
+			<Alarm>
+				<Monitored>false</Monitored>
+			</Alarm>
+			<Measurement>
+				<Type>number</Type>
+			</Measurement>
+		</Param>
+		<Param id="105" setter="true" trending="false">
+			<Name>scanIntervalMinutes</Name>
+			<Description>Scan Interval Minutes</Description>
+			<Information>
+				<Subtext>Number of minutes used to determine the file discovery lookback window.</Subtext>
+			</Information>
+			<Type>write</Type>
+			<Interprete>
+				<RawType>numeric text</RawType>
+				<Type>double</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Units>min</Units>
+				<Range>
+					<Low>1</Low>
+					<High>1440</High>
+				</Range>
+				<Positions>
+					<Position>
+						<Page>Configuration</Page>
+						<Column>0</Column>
+						<Row>1</Row>
+					</Position>
+				</Positions>
+			</Display>
+			<Measurement>
+				<Type>number</Type>
+			</Measurement>
+		</Param>
+		<Param id="106" trending="false" save="true">
+			<Name>stateFileName</Name>
+			<Description>State File Name</Description>
+			<Information>
+				<Subtext>File name used for persistent ONT state storage inside the output folder.</Subtext>
+			</Information>
+			<Type>read</Type>
+			<Interprete>
+				<RawType>other</RawType>
+				<Type>string</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Configuration</Page>
+						<Column>1</Column>
+						<Row>1</Row>
+					</Position>
+				</Positions>
+			</Display>
+			<Alarm>
+				<Monitored>false</Monitored>
+			</Alarm>
+			<Measurement>
+				<Type>string</Type>
+			</Measurement>
+		</Param>
+		<Param id="107" setter="true" trending="false">
+			<Name>stateFileName</Name>
+			<Description>State File Name</Description>
+			<Information>
+				<Subtext>File name used for persistent ONT state storage inside the output folder.</Subtext>
+			</Information>
+			<Type>write</Type>
+			<Interprete>
+				<RawType>other</RawType>
+				<Type>string</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Configuration</Page>
+						<Column>1</Column>
+						<Row>1</Row>
+					</Position>
+				</Positions>
+			</Display>
+			<Measurement>
+				<Type>string</Type>
+			</Measurement>
+		</Param>
+		<Param id="108" trending="false" save="true">
+			<Name>stateTtlHours</Name>
+			<Description>State Ttl Hours</Description>
+			<Information>
+				<Subtext>Hours of inactivity after which ONT entries are removed from state.</Subtext>
+			</Information>
+			<Type>read</Type>
+			<Interprete>
+				<RawType>numeric text</RawType>
+				<Type>double</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Units>h</Units>
+				<Range>
+					<Low>0</Low>
+					<High>8760</High>
+				</Range>
+				<Positions>
+					<Position>
+						<Page>Configuration</Page>
+						<Column>0</Column>
+						<Row>2</Row>
+					</Position>
+				</Positions>
+			</Display>
+			<Alarm>
+				<Monitored>false</Monitored>
+			</Alarm>
+			<Measurement>
+				<Type>number</Type>
+			</Measurement>
+		</Param>
+		<Param id="109" setter="true" trending="false">
+			<Name>stateTtlHours</Name>
+			<Description>State Ttl Hours</Description>
+			<Information>
+				<Subtext>Hours of inactivity after which ONT entries are removed from state.</Subtext>
+			</Information>
+			<Type>write</Type>
+			<Interprete>
+				<RawType>numeric text</RawType>
+				<Type>double</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Units>h</Units>
+				<Range>
+					<Low>0</Low>
+					<High>8760</High>
+				</Range>
+				<Positions>
+					<Position>
+						<Page>Configuration</Page>
+						<Column>0</Column>
+						<Row>2</Row>
+					</Position>
+				</Positions>
+			</Display>
+			<Measurement>
+				<Type>number</Type>
+			</Measurement>
+		</Param>
+		<Param id="110" trending="false" save="true">
+			<Name>logRetainDays</Name>
+			<Description>Log Retain Days</Description>
+			<Information>
+				<Subtext>Number of days to retain hourly cycle log files before cleanup.</Subtext>
+			</Information>
+			<Type>read</Type>
+			<Interprete>
+				<RawType>numeric text</RawType>
+				<Type>double</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Units>d</Units>
+				<Range>
+					<Low>0</Low>
+					<High>3650</High>
+				</Range>
+				<Positions>
+					<Position>
+						<Page>Configuration</Page>
+						<Column>1</Column>
+						<Row>2</Row>
+					</Position>
+				</Positions>
+			</Display>
+			<Alarm>
+				<Monitored>false</Monitored>
+			</Alarm>
+			<Measurement>
+				<Type>number</Type>
+			</Measurement>
+		</Param>
+		<Param id="111" setter="true" trending="false">
+			<Name>logRetainDays</Name>
+			<Description>Log Retain Days</Description>
+			<Information>
+				<Subtext>Number of days to retain hourly cycle log files before cleanup.</Subtext>
+			</Information>
+			<Type>write</Type>
+			<Interprete>
+				<RawType>numeric text</RawType>
+				<Type>double</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Units>d</Units>
+				<Range>
+					<Low>0</Low>
+					<High>3650</High>
+				</Range>
+				<Positions>
+					<Position>
+						<Page>Configuration</Page>
+						<Column>1</Column>
+						<Row>2</Row>
+					</Position>
+				</Positions>
+			</Display>
+			<Measurement>
+				<Type>number</Type>
+			</Measurement>
+		</Param>
+		<Param id="112" trending="false" save="true">
+			<Name>maxWorkers</Name>
+			<Description>Max Workers</Description>
+			<Information>
+				<Subtext>Maximum number of parallel workers used for file processing.</Subtext>
+			</Information>
+			<Type>read</Type>
+			<Interprete>
+				<RawType>numeric text</RawType>
+				<Type>double</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<!-- SuppressValidator 2.9.7 Dimensionless count, no unit applicable -->
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Range>
+					<Low>1</Low>
+					<High>128</High>
+				</Range>
+				<Positions>
+					<Position>
+						<Page>Configuration</Page>
+						<Column>0</Column>
+						<Row>3</Row>
+					</Position>
+				</Positions>
+			</Display>
+			<!-- /SuppressValidator 2.9.7 -->
+			<Alarm>
+				<Monitored>false</Monitored>
+			</Alarm>
+			<Measurement>
+				<Type>number</Type>
+			</Measurement>
+		</Param>
+		<Param id="113" setter="true" trending="false">
+			<Name>maxWorkers</Name>
+			<Description>Max Workers</Description>
+			<Information>
+				<Subtext>Maximum number of parallel workers used for file processing.</Subtext>
+			</Information>
+			<Type>write</Type>
+			<Interprete>
+				<RawType>numeric text</RawType>
+				<Type>double</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<!-- SuppressValidator 2.9.7 Dimensionless count, no unit applicable -->
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Range>
+					<Low>1</Low>
+					<High>128</High>
+				</Range>
+				<Positions>
+					<Position>
+						<Page>Configuration</Page>
+						<Column>0</Column>
+						<Row>3</Row>
+					</Position>
+				</Positions>
+			</Display>
+			<!-- /SuppressValidator 2.9.7 -->
+			<Measurement>
+				<Type>number</Type>
+			</Measurement>
+		</Param>
+		<Param id="114" trending="false" save="true">
+			<Name>useThreads</Name>
+			<Description>Use Threads</Description>
+			<Information>
+				<Subtext>Execution mode selection where Enabled uses threads and Disabled uses processes.</Subtext>
+			</Information>
+			<Type>read</Type>
+			<Interprete>
+				<RawType>numeric text</RawType>
+				<Type>double</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Configuration</Page>
+						<Column>1</Column>
+						<Row>3</Row>
+					</Position>
+				</Positions>
+			</Display>
+			<Alarm>
+				<Monitored>false</Monitored>
+			</Alarm>
+			<Measurement>
+				<Type>discreet</Type>
+				<Discreets>
+					<Discreet>
+						<Display>Disabled</Display>
+						<Value>0</Value>
+					</Discreet>
+					<Discreet>
+						<Display>Enabled</Display>
+						<Value>1</Value>
+					</Discreet>
+				</Discreets>
+			</Measurement>
+		</Param>
+		<Param id="115" setter="true" trending="false">
+			<Name>useThreads</Name>
+			<Description>Use Threads</Description>
+			<Information>
+				<Subtext>Execution mode selection where Enabled uses threads and Disabled uses processes.</Subtext>
+			</Information>
+			<Type>write</Type>
+			<Interprete>
+				<RawType>numeric text</RawType>
+				<Type>double</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Configuration</Page>
+						<Column>1</Column>
+						<Row>3</Row>
+					</Position>
+				</Positions>
+			</Display>
+			<Measurement>
+				<Type>togglebutton</Type>
+				<Discreets>
+					<Discreet>
+						<Display>Disabled</Display>
+						<Value>0</Value>
+					</Discreet>
+					<Discreet>
+						<Display>Enabled</Display>
+						<Value>1</Value>
+					</Discreet>
+				</Discreets>
+			</Measurement>
+		</Param>
+		<Param id="116" trending="false" save="true">
+			<Name>processingEnabled</Name>
+			<Description>Processing Enabled</Description>
+			<Information>
+				<Subtext>Start-stop gate for cycle processing where 0 is Stop and 1 is Start.</Subtext>
+			</Information>
+			<Type>read</Type>
+			<Interprete>
+				<RawType>numeric text</RawType>
+				<Type>double</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>General</Page>
+						<Row>0</Row>
+						<Column>0</Column>
+					</Position>
+				</Positions>
+			</Display>
+			<Alarm>
+				<Monitored>false</Monitored>
+			</Alarm>
+			<Measurement>
+				<Type>discreet</Type>
+				<Discreets>
+					<Discreet>
+						<Display>Stop</Display>
+						<Value>0</Value>
+					</Discreet>
+					<Discreet>
+						<Display>Start</Display>
+						<Value>1</Value>
+					</Discreet>
+				</Discreets>
+			</Measurement>
+		</Param>
+		<Param id="117" setter="true" trending="false">
+			<Name>processingEnabled</Name>
+			<Description>Processing Enabled</Description>
+			<Information>
+				<Subtext>Start-stop gate for cycle processing where 0 is Stop and 1 is Start.</Subtext>
+			</Information>
+			<Type>write</Type>
+			<Interprete>
+				<RawType>numeric text</RawType>
+				<Type>double</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>General</Page>
+						<Row>0</Row>
+						<Column>0</Column>
+					</Position>
+				</Positions>
+			</Display>
+			<Measurement>
+				<Type>togglebutton</Type>
+				<Discreets>
+					<Discreet>
+						<Display>Stop</Display>
+						<Value>0</Value>
+					</Discreet>
+					<Discreet>
+						<Display>Start</Display>
+						<Value>1</Value>
+					</Discreet>
+				</Discreets>
+			</Measurement>
+		</Param>
+		<Param id="118" trending="false" setter="true">
+			<Name>manualRunCommand</Name>
+			<Description>Manual Run Command</Description>
+			<Information>
+				<Subtext>Command button that requests an immediate processing cycle.</Subtext>
+			</Information>
+			<Type>write</Type>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>General</Page>
+						<Row>2</Row>
+						<Column>0</Column>
+					</Position>
+				</Positions>
+			</Display>
+			<Alarm>
+				<Monitored>false</Monitored>
+			</Alarm>
+			<Measurement>
+				<Type width="110">button</Type>
+				<Discreets>
+					<Discreet>
+						<Display>Run Now</Display>
+						<Value>1</Value>
+					</Discreet>
+				</Discreets>
+			</Measurement>
+			<Message>Run Now</Message>
+		</Param>
+		<Param id="119" trending="false" save="true">
+			<Name>saveLastFileInState</Name>
+			<Description>Save Last File In State</Description>
+			<Information>
+				<Subtext>When enabled, each ONT state entry keeps the last source file name. When disabled, state entries only keep serial and timestamp.</Subtext>
+			</Information>
+			<Type>read</Type>
+			<Interprete>
+				<RawType>numeric text</RawType>
+				<Type>double</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Configuration</Page>
+						<Row>4</Row>
+						<Column>0</Column>
+					</Position>
+				</Positions>
+			</Display>
+			<Alarm>
+				<Monitored>false</Monitored>
+			</Alarm>
+			<Measurement>
+				<Type>discreet</Type>
+				<Discreets>
+					<Discreet>
+						<Display>Disabled</Display>
+						<Value>0</Value>
+					</Discreet>
+					<Discreet>
+						<Display>Enabled</Display>
+						<Value>1</Value>
+					</Discreet>
+				</Discreets>
+			</Measurement>
+		</Param>
+		<Param id="169" setter="true" trending="false">
+			<Name>saveLastFileInState</Name>
+			<Description>Save Last File In State</Description>
+			<Information>
+				<Subtext>When enabled, each ONT state entry keeps the last source file name. When disabled, state entries only keep serial and timestamp.</Subtext>
+			</Information>
+			<Type>write</Type>
+			<Interprete>
+				<RawType>numeric text</RawType>
+				<Type>double</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Configuration</Page>
+						<Row>4</Row>
+						<Column>0</Column>
+					</Position>
+				</Positions>
+			</Display>
+			<Measurement>
+				<Type>togglebutton</Type>
+				<Discreets>
+					<Discreet>
+						<Display>Disabled</Display>
+						<Value>0</Value>
+					</Discreet>
+					<Discreet>
+						<Display>Enabled</Display>
+						<Value>1</Value>
+					</Discreet>
+				</Discreets>
+			</Measurement>
+		</Param>
+		<Param id="120" trending="true" save="false">
+			<Name>totalOnt</Name>
+			<Description>Total Ont</Description>
+			<Information>
+				<Subtext>Total number of currently known ONT keys in persisted state.</Subtext>
+			</Information>
+			<Type>read</Type>
+			<Interprete>
+				<RawType>numeric text</RawType>
+				<Type>double</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<!-- SuppressValidator 2.9.7 Dimensionless count, no unit applicable -->
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Range>
+					<Low>0</Low>
+					<High>1000000000</High>
+				</Range>
+				<Positions>
+					<Position>
+						<Page>General</Page>
+						<Column>1</Column>
+						<Row>0</Row>
+					</Position>
+				</Positions>
+			</Display>
+			<!-- /SuppressValidator 2.9.7 -->
+			<Alarm>
+				<Monitored>false</Monitored>
+			</Alarm>
+			<Measurement>
+				<Type>number</Type>
+			</Measurement>
+		</Param>
+		<Param id="121" trending="true" save="false">
+			<Name>newOntPerCycle</Name>
+			<Description>New Ont Per Cycle</Description>
+			<Information>
+				<Subtext>Number of ONT keys newly discovered during the most recent cycle.</Subtext>
+			</Information>
+			<Type>read</Type>
+			<Interprete>
+				<RawType>numeric text</RawType>
+				<Type>double</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<!-- SuppressValidator 2.9.7 Dimensionless count, no unit applicable -->
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Range>
+					<Low>0</Low>
+					<High>1000000000</High>
+				</Range>
+				<Positions>
+					<Position>
+						<Page>General</Page>
+						<Column>1</Column>
+						<Row>1</Row>
+					</Position>
+				</Positions>
+			</Display>
+			<!-- /SuppressValidator 2.9.7 -->
+			<Alarm>
+				<Monitored>false</Monitored>
+			</Alarm>
+			<Measurement>
+				<Type>number</Type>
+			</Measurement>
+		</Param>
+		<Param id="122" trending="true" save="false">
+			<Name>removedOntPerCycle</Name>
+			<Description>Removed Ont Per Cycle</Description>
+			<Information>
+				<Subtext>Number of ONT keys removed due to state TTL cleanup during the most recent cycle.</Subtext>
+			</Information>
+			<Type>read</Type>
+			<Interprete>
+				<RawType>numeric text</RawType>
+				<Type>double</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<!-- SuppressValidator 2.9.7 Dimensionless count, no unit applicable -->
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Range>
+					<Low>0</Low>
+					<High>1000000000</High>
+				</Range>
+				<Positions>
+					<Position>
+						<Page>General</Page>
+						<Column>1</Column>
+						<Row>2</Row>
+					</Position>
+				</Positions>
+			</Display>
+			<!-- /SuppressValidator 2.9.7 -->
+			<Alarm>
+				<Monitored>false</Monitored>
+			</Alarm>
+			<Measurement>
+				<Type>number</Type>
+			</Measurement>
+		</Param>
+		<Param id="123" trending="true" save="false">
+			<Name>readFilesPerCycle</Name>
+			<Description>Read Files Per Cycle</Description>
+			<Information>
+				<Subtext>Number of recent .gz files read during the most recent cycle.</Subtext>
+			</Information>
+			<Type>read</Type>
+			<Interprete>
+				<RawType>numeric text</RawType>
+				<Type>double</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<!-- SuppressValidator 2.9.7 Dimensionless count, no unit applicable -->
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Range>
+					<Low>0</Low>
+					<High>1000000000</High>
+				</Range>
+				<Positions>
+					<Position>
+						<Page>General</Page>
+						<Column>1</Column>
+						<Row>3</Row>
+					</Position>
+				</Positions>
+			</Display>
+			<!-- /SuppressValidator 2.9.7 -->
+			<Alarm>
+				<Monitored>false</Monitored>
+			</Alarm>
+			<Measurement>
+				<Type>number</Type>
+			</Measurement>
+		</Param>
+		<Param id="124" trending="true" save="false">
+			<Name>lastRunTime</Name>
+			<Description>Last Run Time</Description>
+			<Information>
+				<Subtext>Local timestamp representing when the most recent processing cycle started.</Subtext>
+			</Information>
+			<Type>read</Type>
+			<Interprete>
+				<RawType>other</RawType>
+				<Type>string</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>General</Page>
+						<Column>1</Column>
+						<Row>4</Row>
+					</Position>
+				</Positions>
+			</Display>
+			<Alarm>
+				<Monitored>false</Monitored>
+			</Alarm>
+			<Measurement>
+				<Type>string</Type>
+			</Measurement>
+		</Param>
+		<Param id="125" trending="true" save="false">
+			<Name>lastRunDurationSeconds</Name>
+			<Description>Last Run Duration Seconds</Description>
+			<Information>
+				<Subtext>Duration of the most recent processing cycle in seconds.</Subtext>
+			</Information>
+			<Type>read</Type>
+			<Interprete>
+				<RawType>numeric text</RawType>
+				<Type>double</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Units>s</Units>
+				<Range>
+					<Low>0</Low>
+					<High>86400</High>
+				</Range>
+				<Positions>
+					<Position>
+						<Page>General</Page>
+						<Column>1</Column>
+						<Row>5</Row>
+					</Position>
+				</Positions>
+			</Display>
+			<Alarm>
+				<Monitored>false</Monitored>
+			</Alarm>
+			<Measurement>
+				<Type>number</Type>
+			</Measurement>
+		</Param>
+		<Param id="126" trending="false" save="false">
+			<Name>lastCycleResult</Name>
+			<Description>Last Cycle Result</Description>
+			<Information>
+				<Subtext>Status text describing the outcome of the most recent cycle execution.</Subtext>
+			</Information>
+			<Type>read</Type>
+			<Interprete>
+				<RawType>other</RawType>
+				<Type>string</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>General</Page>
+						<Column>1</Column>
+						<Row>6</Row>
+					</Position>
+				</Positions>
+			</Display>
+			<Alarm>
+				<Monitored>false</Monitored>
+			</Alarm>
+			<Measurement>
+				<Type>string</Type>
+			</Measurement>
+		</Param>
+		<Param id="127" trending="false" save="false">
+			<Name>lastErrorText</Name>
+			<Description>Last Error Text</Description>
+			<Information>
+				<Subtext>Last processing error text captured during cycle execution.</Subtext>
+			</Information>
+			<Type>read</Type>
+			<Interprete>
+				<RawType>other</RawType>
+				<Type>string</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>General</Page>
+						<Column>1</Column>
+						<Row>7</Row>
+					</Position>
+				</Positions>
+			</Display>
+			<Alarm>
+				<Monitored>false</Monitored>
+			</Alarm>
+			<Measurement>
+				<Type>string</Type>
+			</Measurement>
+		</Param>
+		<Param id="128" trending="false" save="false">
+			<Name>cycleRunning</Name>
+			<Description>Cycle Running</Description>
+			<Information>
+				<Subtext>Runtime flag indicating whether a processing cycle is currently running.</Subtext>
+			</Information>
+			<Type>read</Type>
+			<Interprete>
+				<RawType>numeric text</RawType>
+				<Type>double</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>General</Page>
+						<Row>1</Row>
+						<Column>0</Column>
+					</Position>
+				</Positions>
+			</Display>
+			<Alarm>
+				<Monitored>false</Monitored>
+			</Alarm>
+			<Measurement>
+				<Type>discreet</Type>
+				<Discreets>
+					<Discreet>
+						<Display>No</Display>
+						<Value>0</Value>
+					</Discreet>
+					<Discreet>
+						<Display>Yes</Display>
+						<Value>1</Value>
+					</Discreet>
+				</Discreets>
+			</Measurement>
+		</Param>
+	</Params>
+
+	<QActions>
+		<QAction id="1" name="Precompiled Code" encoding="csharp" options="precompile" />
+		<QAction id="2" name="After Startup" encoding="csharp" triggers="2" dllImport="QAction_1.dll" />
+		<QAction id="3" name="Cycle Timer Trigger" encoding="csharp" triggers="3" dllImport="QAction_1.dll" />
+		<QAction id="4" name="Manual Run Trigger" encoding="csharp" triggers="4" dllImport="QAction_1.dll" />
+	</QActions>
+
+	<Groups>
+		<Group id="2">
+			<Name>After Startup</Name>
+			<Description>After Startup</Description>
+			<Type>poll action</Type>
+			<Content>
+				<Action>2</Action>
+			</Content>
+		</Group>
+		<Group id="3">
+			<Name>Cycle Timer Execution</Name>
+			<Description>Cycle Timer Execution</Description>
+			<Type>poll action</Type>
+			<Content>
+				<Action>3</Action>
+			</Content>
+		</Group>
+		<Group id="4">
+			<Name>Manual Run Execution</Name>
+			<Description>Manual Run Execution</Description>
+			<Type>poll action</Type>
+			<Content>
+				<Action>4</Action>
+			</Content>
+		</Group>
+	</Groups>
+
+	<Triggers>
+		<Trigger id="1">
+			<Name>After Startup</Name>
+			<On>protocol</On>
+			<Time>after startup</Time>
+			<Type>action</Type>
+			<Content>
+				<Id>1</Id>
+			</Content>
+		</Trigger>
+		<Trigger id="2">
+			<Name>Manual Run Command Change</Name>
+			<On id="118">parameter</On>
+			<Time>change</Time>
+			<Type>action</Type>
+			<Content>
+				<Id>6</Id>
+			</Content>
+		</Trigger>
+		<Trigger id="3">
+			<Name>Processing Enabled Change</Name>
+			<On id="117">parameter</On>
+			<Time>change</Time>
+			<Type>action</Type>
+			<Content>
+				<Id>3</Id>
+			</Content>
+		</Trigger>
+		<Trigger id="4">
+			<Name>Save Last File In State Change</Name>
+			<On id="169">parameter</On>
+			<Time>change</Time>
+			<Type>action</Type>
+			<Content>
+				<Id>1</Id>
+			</Content>
+		</Trigger>
+	</Triggers>
+
+	<Actions>
+		<Action id="1">
+			<Name>After Startup Group</Name>
+			<On id="2">group</On>
+			<Type>execute next</Type>
+		</Action>
+		<Action id="2">
+			<Name>After Startup QAction</Name>
+			<On id="2">parameter</On>
+			<Type>run actions</Type>
+		</Action>
+		<Action id="3">
+			<Name>Cycle Timer QAction</Name>
+			<On id="3">parameter</On>
+			<Type>run actions</Type>
+		</Action>
+		<Action id="4">
+			<Name>Manual Run QAction</Name>
+			<On id="4">parameter</On>
+			<Type>run actions</Type>
+		</Action>
+		<Action id="6">
+			<Name>Manual Run Group</Name>
+			<On id="4">group</On>
+			<Type>execute next</Type>
+		</Action>
+	</Actions>
+
+	<Timers>
+		<Timer id="1">
+			<Name>Cycle Timer Heartbeat</Name>
+			<Time initial="true" dataDisplay="30000">60000</Time>
+			<Interval>75</Interval>
+			<Content>
+				<Group>3</Group>
+			</Content>
+		</Timer>
+	</Timers>
+
+	<PortSettings name="Virtual Connection" />
+
+	<VersionHistory>
+		<Branches>
+			<Branch id="1">
+				<Comment>Main Branch</Comment>
+				<SystemVersions>
+					<SystemVersion id="0">
+						<MajorVersions>
+							<MajorVersion id="0">
+								<MinorVersions>
+									<MinorVersion id="1">
+										<Date>2026-08-07</Date>
+										<Provider>
+											<Author>Skyline Communications</Author>
+											<Company>Skyline Communications</Company>
+										</Provider>
+										<Changes>
+											<NewFeature>Phase 1 connector XML structure and processing wiring.</NewFeature>
+										</Changes>
+									</MinorVersion>
+								</MinorVersions>
+							</MajorVersion>
+						</MajorVersions>
+					</SystemVersion>
+				</SystemVersions>
+			</Branch>
+		</Branches>
+	</VersionHistory>
+</Protocol>
